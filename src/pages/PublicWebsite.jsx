@@ -26,10 +26,10 @@ const LIBRARY_HERO_IMAGE =
 const DEFAULT_PHONE = '9098246546';
 const DEFAULT_INSTAGRAM = 'https://instagram.com';
 
-const oneDayText = (val) =>
+const twoDayText = (val) =>
   String(val || '')
-    .replace(/2[\s-]*day/gi, '1-Day')
-    .replace(/2\s*din/gi, '1 din');
+    .replace(/1[\s-]*day/gi, '2-Day')
+    .replace(/1\s*din/gi, '2 din');
 
 export default function PublicWebsite() {
   const [data, setData] = useState(null);
@@ -98,10 +98,10 @@ export default function PublicWebsite() {
         auth: false,
         body: {
           ...form,
-          message: oneDayText(form.message),
+          message: twoDayText(form.message),
         },
       });
-      setSubmittedMsg(oneDayText(res.message));
+      setSubmittedMsg(twoDayText(res.message));
       setForm({
         name: '',
         phone: '',
@@ -130,7 +130,7 @@ export default function PublicWebsite() {
       .replace(/\D/g, '')
       .slice(-10) || DEFAULT_PHONE;
   const waLink = `https://wa.me/91${phone}?text=${encodeURIComponent(
-    `Namaste ${lib.name || 'Library'}, mujhe seat availability aur 1-Day Free Demo ke baare mein jaankari chahiye.`
+    `Namaste ${lib.name || 'Library'}, mujhe seat availability aur 2-Day Free Demo ke baare mein jaankari chahiye.`
   )}`;
   const igLink = lib.instagram_url || DEFAULT_INSTAGRAM;
   const mapsLink =
@@ -154,7 +154,7 @@ export default function PublicWebsite() {
                 {lib.name || 'Self Study Library'}
               </h1>
               <p className="hidden truncate text-[11px] text-slate-500 sm:block">
-                Open 24 Hours • {oneDayText(lib.tagline) || 'Peaceful Self-Study Hall'}
+                Open 24 Hours • {twoDayText(lib.tagline) || 'Peaceful Self-Study Hall'}
               </p>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function PublicWebsite() {
               href="#enquiry"
               className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 sm:px-4 sm:text-sm"
             >
-              1-Day Demo
+              2-Day Demo
             </a>
           </div>
         </div>
@@ -199,7 +199,7 @@ export default function PublicWebsite() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-12">
           <div className="space-y-4 sm:space-y-5 lg:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3.5 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-indigo-400/35">
-              <Sparkles size={14} className="text-amber-300" /> Open 24 Hours • 1-Day Free Trial Demo
+              <Sparkles size={14} className="text-amber-300" /> Open 24 Hours • 2-Day Free Trial Demo
             </span>
 
             <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">
@@ -208,7 +208,7 @@ export default function PublicWebsite() {
             </h2>
 
             <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-              {oneDayText(lib.tagline) ||
+              {twoDayText(lib.tagline) ||
                 'Open 24 hours air-conditioned self-study reading room with dedicated lamps, high-speed Wi-Fi, and calm focus for UPSC, MPPSC, SSC, Banking & NEET.'}
             </p>
 
@@ -217,7 +217,7 @@ export default function PublicWebsite() {
                 href="#enquiry"
                 className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-indigo-500"
               >
-                Book 1-Day Free Demo
+                Book 2-Day Free Demo
               </a>
               <a
                 href="#plans"
@@ -259,7 +259,7 @@ export default function PublicWebsite() {
                   Open 24 Hours
                 </span>
                 <span className="absolute bottom-2.5 right-3 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                  1-Day Demo
+                  2-Day Demo
                 </span>
               </div>
 
@@ -317,7 +317,7 @@ export default function PublicWebsite() {
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                 <CheckCircle2 size={18} />
               </div>
-              <p className="text-sm font-semibold text-slate-800">{oneDayText(item)}</p>
+              <p className="text-sm font-semibold text-slate-800">{twoDayText(item)}</p>
             </div>
           ))}
         </div>
@@ -391,7 +391,7 @@ export default function PublicWebsite() {
 
                     {activeStudent.testimonial && (
                       <p className="pt-1 text-xs italic leading-relaxed text-amber-100/85 sm:text-sm">
-                        "{oneDayText(activeStudent.testimonial)}"
+                        "{twoDayText(activeStudent.testimonial)}"
                       </p>
                     )}
                   </div>
@@ -456,7 +456,7 @@ export default function PublicWebsite() {
         <div className="text-center">
           <h3 className="text-2xl font-extrabold text-slate-900">Shift & Monthly Fee Plans</h3>
           <p className="mt-1 text-sm text-slate-500">
-            Start with a <b>1-Day Free Demo</b> • Library is <b>Open 24 Hours</b>
+            Start with a <b>2-Day Free Demo</b> • Library is <b>Open 24 Hours</b>
           </p>
         </div>
 
@@ -500,7 +500,7 @@ export default function PublicWebsite() {
                 }
                 className="btn btn-primary mt-6 w-full"
               >
-                Book 1-Day Demo for This Slot
+                Book 2-Day Demo for This Slot
               </a>
             </div>
           ))}
@@ -513,22 +513,22 @@ export default function PublicWebsite() {
                 key={i}
                 className="rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200"
               >
-                🎉 {oneDayText(o.label)}: {o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`}
+                🎉 {twoDayText(o.label)}: {o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`}
               </span>
             ))}
           </div>
         )}
       </section>
 
-      {/* Enquiry & 1-Day Free Demo Section */}
+      {/* Enquiry & 2-Day Free Demo Section */}
       <section id="enquiry" className="bg-slate-900 px-4 py-12 text-white sm:py-14">
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             <h3 className="text-2xl font-extrabold sm:text-3xl">
-              Book Your <span className="text-amber-400">1-Day Free Demo</span>
+              Book Your <span className="text-amber-400">2-Day Free Demo</span>
             </h3>
             <p className="text-sm leading-relaxed text-slate-300">
-              Library open 24 hours rehti hai. Join karne se pehle 1 din aakar study environment, desk space aur Wi-Fi khud check karein.
+              Library open 24 hours rehti hai. Join karne se pehle 2 din aakar study environment, desk space aur Wi-Fi khud check karein.
             </p>
 
             <div className="space-y-3 pt-2 text-sm text-slate-200">
@@ -664,7 +664,7 @@ export default function PublicWebsite() {
                 checked={form.want_demo}
                 onChange={(e) => setForm({ ...form, want_demo: e.target.checked })}
               />
-              Mujhe pehle 1-Day Free Demo chahiye
+              Mujhe pehle 2-Day Free Demo chahiye
             </label>
 
             <div>
